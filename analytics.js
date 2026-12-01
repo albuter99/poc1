@@ -6,7 +6,7 @@ function e(v){return String(v??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;
 function fmt(n){return typeof n==="number"?new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2}).format(n):String(n)}
 function num(v){return v===null||v===undefined?"À compléter":fmt(v)}
 function micro(rows){if(!rows.length)return '<span class="analytics-empty">Données non disponibles</span>';const vals=rows.slice(0,7),max=Math.max(...vals.map(x=>x.value),1);return '<div class="analytics-spark" aria-hidden="true">'+vals.map(x=>'<span style="height:'+Math.max(6,x.value/max*100)+'%"></span>').join("")+'</div>'}
-function distributionMini(rows){if(!rows?.length)return '<span class="analytics-empty">Données non disponibles</span>';const sorted=[...rows].sort((a,b)=>parseInt(a.label,10)-parseInt(b.label,10)),max=Math.max(...sorted.map(x=>x.value),1);const minimum=sorted[0].label.match(/\d+/)?.[0]||"",maximum=sorted[sorted.length-1].label.match(/\d+/)?.[0]||"";return '<div class="analytics-mini-distribution" role="img" aria-label="Distribution de '+e(minimum)+' à '+e(maximum)+' maillons"><div class="analytics-mini-columns">'+sorted.map(x=>'<span title="'+e(x.label)+': '+fmt(x.value)+' chaînes" style="height:'+Math.max(5,x.value/max*100)+'%"></span>').join("")+'</div><div class="analytics-mini-axis"><span>'+e(minimum)+'</span><span>'+e(maximum)+'</span></div></div>'}
+function distributionMini(rows){if(!rows?.length)return '<span class="analytics-empty">Données non disponibles</span>';const sorted=[...rows].sort((a,b)=>parseInt(a.label,10)-parseInt(b.label,10)),max=Math.max(...sorted.map(x=>x.value),1);const minimum=sorted[0].label.match(/\d+/)?.[0]||"",maximum=sorted[sorted.length-1].label.match(/\d+/)?.[0]||"";return '<div class="analytics-mini-distribution" role="img" aria-label="Distribution de '+e(minimum)+' à '+e(maximum)+' termes"><div class="analytics-mini-columns">'+sorted.map(x=>'<span title="'+e(x.label)+': '+fmt(x.value)+' chaînes" style="height:'+Math.max(5,x.value/max*100)+'%"></span>').join("")+'</div><div class="analytics-mini-axis"><span>'+e(minimum)+'</span><span>'+e(maximum)+'</span></div></div>'}
 function tile(m,i){const distribution=m.key==="length_range",noGraph=m.key==="length_min"||m.key==="length_max";const inner=distribution?distributionMini(m.rows):'<span class="analytics-tile-value '+(m.status!=="ready"?"analytics-pending":"")+'">'+e(num(m.value))+(m.unit?" "+e(m.unit):"")+'</span>'+(noGraph?"":micro(m.rows));return '<button type="button" class="analytics-tile'+(distribution?" analytics-distribution-tile":"")+'" data-metric="'+e(m.key)+'" aria-label="Afficher '+e(m.title)+'"><span class="analytics-tile-header"><span class="analytics-number">'+String(i+1).padStart(2,"0")+'</span><span class="analytics-expand">↗</span></span><span class="analytics-tile-title">'+e(m.title)+'</span><span class="analytics-tile-body">'+inner+'</span><span class="analytics-tile-foot">'+e(m.subtitle)+'</span></button>'}
 function bars(rows){if(!rows?.length)return '<p class="analytics-no-data">Pas de données disponibles.</p>';const max=Math.max(...rows.map(x=>x.value),1);return '<div class="analytics-bars">'+rows.map((x,i)=>'<div class="analytics-bar-row"><div class="analytics-bar-head"><span><b>'+String(i+1).padStart(2,"0")+'</b> '+e(x.label)+'</span><strong>'+fmt(x.value)+'</strong></div><div class="analytics-track"><div style="width:'+Math.max(.5,x.value/max*100)+'%"></div></div></div>').join("")+'</div>'}
 function close(){document.getElementById("analytics-modal")?.remove();document.removeEventListener("keydown",onKey);lastModal?.focus?.()}
@@ -24,7 +24,22 @@ async function pythonStats(records){const py=await pythonRuntime();py.globals.se
 const code=["import json","module_globals={'__name__':'poc1_stats','__file__':'/home/pyodide/scripts/build_stats.py'}","module_globals[\'poc_metadata_json\']=poc_metadata_json","exec(poc_source,module_globals)","json.dumps(module_globals['compute'](json.loads(poc_records_json)),ensure_ascii=False)"].join("\n");
 const result=await py.runPythonAsync(code);
 return JSON.parse(result)}
-function show(host,data,records,mode){if(!host.isConnected)return;host.innerHTML='<div class="analytics-section-head"><div><h2>Statistiques et analyses</h2><p>Vue compacte · cliquez sur une statistique pour l’agrandir</p></div></div><div class="analytics-grid">'+data.metrics.map(tile).join("");host.querySelectorAll("[data-metric]").forEach(btn=>btn.onclick=()=>{const metric=data.metrics.find(x=>x.key===btn.dataset.metric);if(metric)openMetric(metric,btn)})}
+function show(host,data,records,mode){
+ if(!host.isConnected)return;
+ const items=data.metrics.map((m,i)=>({metric:m,number:i}));
+ const termKeys=new Set(["keywords_total","keywords_frequency"]);
+ const groups=[
+  {kind:"termes",title:"Termes",items:items.filter(x=>termKeys.has(x.metric.key))},
+  {kind:"chaines",title:"Chaînes",items:items.filter(x=>!termKeys.has(x.metric.key))}
+ ];
+ const markup=groups.filter(g=>g.items.length).map(g=>
+  '<section class="analytics-metric-group analytics-group-'+g.kind+'" aria-label="Statistiques des '+e(g.title.toLowerCase())+'">'+
+  '<div class="analytics-group-heading"><h3>'+e(g.title)+'</h3><span>'+g.items.length+' indicateur'+(g.items.length>1?'s':'')+'</span></div>'+
+  '<div class="analytics-grid analytics-grid-'+g.kind+'">'+g.items.map(x=>tile(x.metric,x.number)).join("")+'</div></section>'
+ ).join("");
+ host.innerHTML='<div class="analytics-section-head"><div><h2>Statistiques et analyses</h2><p>Vue compacte · cliquez sur une statistique pour l’agrandir</p></div></div><div class="analytics-metric-groups">'+markup+'</div>';
+ host.querySelectorAll("[data-metric]").forEach(btn=>btn.onclick=()=>{const metric=data.metrics.find(x=>x.key===btn.dataset.metric);if(metric)openMetric(metric,btn)});
+}
 async function render(records){const host=document.getElementById("analytics-host");if(!host)return;try{
 const initial=await get();if(!host.isConnected)return;
 const isLocal=records.length!==initial.record_count||records.some(x=>x.local_only||x.local_modified||String(x.id).startsWith("LOCAL-"));
