@@ -346,6 +346,19 @@
 @media(max-width:860px){.chain-sheet-columns{grid-template-columns:1fr;overflow:auto}.chain-sheet-column{overflow:visible;padding:13px 15px;gap:12px}.chain-sheet-column+.chain-sheet-column{border-left:0;border-top:1px solid #e1e8f1}.chain-sheet-dialog{height:calc(100dvh - 22px);max-height:calc(100dvh - 22px)}}
 @media(max-width:520px){.chain-sheet-overlay{padding:5px}.chain-sheet-dialog{height:calc(100dvh - 10px);max-height:calc(100dvh - 10px);border-radius:8px}.chain-sheet-header{min-height:54px;padding:12px 14px}.chain-sheet-header h2{font-size:19px}.chain-sheet-full{padding:12px 14px}.chain-sheet-full p{font-size:12px}.chain-sheet-panel{padding:13px}.chain-sheet-fact-list,.chain-sheet-status-form{grid-template-columns:1fr}.chain-sheet-type-editor .index-checklist{grid-template-columns:1fr}.chain-sheet-multi .chain-edit-add-row{flex-wrap:wrap}.chain-sheet-multi .chain-edit-add-row input{flex-basis:100%}.chain-sheet-footer{flex-wrap:wrap;padding:10px 12px}.chain-sheet-footer>span{display:none}.chain-sheet-actions{width:100%}.chain-sheet-actions .btn{flex:1;padding:9px 8px}}
 
+/* Align calendar icons inside the two editable validity-date fields.
+   The generic form label rule must not turn calendar-trigger labels into block labels. */
+#chain-edit-overlay .chain-sheet-status-form .french-date-input>.calendar-trigger{
+ display:grid;place-items:center;align-self:stretch;flex:0 0 40px;
+ width:40px;height:100%;margin:0;padding:0;min-height:0;
+}
+#chain-edit-overlay .chain-sheet-status-form .french-date-input>.calendar-trigger>.calendar-icon{
+ display:flex;align-items:center;justify-content:center;width:100%;height:100%;
+ line-height:1;pointer-events:none;
+}
+#chain-edit-overlay .chain-sheet-status-form .french-date-input>.calendar-trigger>.calendar-icon svg{
+ display:block;width:17px;height:17px;flex-shrink:0;
+}
 /* Validity and status: four rows, with the two dates sharing the first row. */
 .chain-sheet-status-form .chain-sheet-full-row,
 .chain-sheet-fact-list .chain-sheet-fact:nth-child(n+3){grid-column:1 / -1}
