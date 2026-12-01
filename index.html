@@ -284,6 +284,67 @@
 .chain-edit-wide .chain-edit-buttons .btn{font-size:12px;padding:10px 15px}
 @media(max-width:820px){.chain-edit-wide .chain-edit-body{grid-template-columns:1fr}.chain-edit-wide .chain-edit-type-list .index-checklist{max-height:260px}}
 @media(max-width:520px){.chain-edit-overlay{padding:6px}.chain-edit-dialog.chain-edit-wide{height:calc(100dvh - 12px);max-height:calc(100dvh - 12px)}.chain-edit-wide .chain-edit-head{padding:14px}.chain-edit-wide .chain-edit-head h2{font-size:18px}.chain-edit-wide .chain-edit-body{padding:10px;gap:10px}.chain-edit-wide .chain-edit-group{padding:13px}.chain-edit-wide .chain-edit-dates,.chain-edit-wide .chain-edit-status-grid{grid-template-columns:1fr}.chain-edit-wide .chain-edit-type-list .index-checklist{grid-template-columns:1fr}.chain-edit-wide .chain-edit-footer{padding:10px;flex-wrap:wrap}.chain-edit-wide .chain-edit-buttons{width:100%}.chain-edit-wide .chain-edit-buttons .btn{flex:1}.chain-edit-wide .chain-edit-add-row{flex-wrap:wrap}}
+
+/* MDM-inspired shared reference view/editor: same two-column sheet in both modes. */
+.chain-sheet-overlay{position:fixed;inset:0;z-index:1700;background:rgba(10,25,48,.65);display:flex;align-items:center;justify-content:center;padding:18px}
+.chain-sheet-dialog{display:flex;flex-direction:column;min-width:0;width:min(1240px,100%);height:min(820px,calc(100dvh - 36px));max-height:calc(100dvh - 36px);background:#fff;border:1px solid #d5deeb;border-radius:12px;box-shadow:0 24px 75px rgba(8,26,52,.3);overflow:hidden}
+.chain-sheet-header{background:#1b2e52;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:17px 24px;min-height:62px;flex:none}
+.chain-sheet-header h2{color:#fff;font-size:23px;font-weight:720;letter-spacing:.1px;margin:0}
+.chain-sheet-close{display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid #59718f;color:#fff;border-radius:7px;background:transparent;font-size:17px}
+.chain-sheet-close:hover,.chain-sheet-close:focus-visible{background:#334c74}
+.chain-sheet-full{flex:none;padding:17px 25px 19px;background:#fff;border-bottom:1px solid #dce5f0}
+.chain-sheet-full-caption{font-size:10px;font-weight:750;color:#73859d;letter-spacing:.6px;text-transform:uppercase;margin-bottom:7px}
+.chain-sheet-full p{font-size:14px;line-height:1.55;font-weight:650;color:#243c5d;overflow-wrap:anywhere;margin:0}
+.chain-sheet-form{flex:1;display:flex;flex-direction:column;min-height:0}
+.chain-sheet-columns{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:0;overflow:hidden;background:#f8fafd}
+.chain-sheet-column{min-width:0;min-height:0;overflow:auto;scrollbar-width:thin;padding:19px 22px 22px;display:flex;flex-direction:column;gap:15px;align-items:stretch}
+.chain-sheet-column+.chain-sheet-column{border-left:1px solid #e1e8f1;background:#f6f9fd}
+.chain-sheet-panel{background:#fff;border:1px solid #dce5f0;border-radius:9px;padding:17px 19px 18px;min-width:0}
+.chain-sheet-panel h3{margin:0 0 15px;padding:0 0 10px;border-bottom:1px solid #dde7f1;color:#173c6a;font-size:14px;font-weight:750;line-height:1.3}
+.chain-sheet-fact-list{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 20px}
+.chain-sheet-fact{min-width:0}
+.chain-sheet-fact dt{font-size:10.5px;line-height:1.4;color:#72829a;font-weight:650;margin-bottom:6px}
+.chain-sheet-fact dd{font-size:12px;line-height:1.45;margin:0;color:#233c5d;overflow-wrap:anywhere}
+.chain-sheet-status-label{display:inline-flex;align-items:center;width:max-content;max-width:100%;padding:5px 9px;border-radius:5px;background:#e7f2fe;color:#245a90;font-weight:720;white-space:nowrap;font-size:11px}
+.chain-sheet-status-label.is-history{background:#edf0f5;color:#687b90}
+.chain-sheet-status-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 15px}
+.chain-sheet-status-form .field{min-width:0;margin:0}
+.chain-sheet-status-form .field label,.chain-sheet-multi>label{display:block;color:#697c97;font-size:11px;font-weight:700;margin-bottom:7px}
+.chain-sheet-status-form .field input,.chain-sheet-status-form .field select{width:100%;min-width:0;font-size:12px}
+.chain-sheet-readonly{min-height:40px;padding:11px 12px;border:1px solid #e1e7ef;background:#f3f5f8;border-radius:7px;color:#51667f;font-size:12px;line-height:1.4}
+.chain-sheet-term-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0}
+.chain-sheet-term-list li{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:10px 0;border-bottom:1px solid #edf1f7}
+.chain-sheet-term-list li:first-child{padding-top:0}
+.chain-sheet-term-list li:last-child{border-bottom:0;padding-bottom:0}
+.chain-sheet-term-number{flex:none;display:grid;place-items:center;width:25px;height:25px;background:#e9f1fb;color:#235d99;border:1px solid #d5e4f6;border-radius:6px;font-size:11px;font-weight:760}
+.chain-sheet-term-text{font-size:12px;line-height:1.55;color:#263f60;overflow-wrap:anywhere;padding-top:3px;min-width:0}
+.chain-sheet-term-input{display:block;flex:1;width:100%;min-width:0;max-width:100%;resize:vertical;min-height:42px;padding:9px 10px;border:1px solid #d3deeb;border-radius:7px;background:#fff;color:#2c4667;font-family:inherit;font-size:12px;line-height:1.45}
+.chain-sheet-term-input:focus{outline:2px solid #a2c6ec;outline-offset:1px;border-color:#487fb6}
+.chain-sheet-value-list{display:flex;flex-direction:column;gap:9px}
+.chain-sheet-value{display:flex;align-items:flex-start;gap:9px;min-width:0;padding:8px 10px;border:1px solid #e0e9f3;border-radius:7px;background:#f9fbfe;color:#294a6b;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.chain-sheet-value span:last-child{flex:1;min-width:0}
+.chain-sheet-dot{margin-top:5px;display:block;width:8px;height:8px;flex:none;border-radius:50%;background:#2973b2}
+.chain-sheet-empty{font-size:11px;font-style:italic;color:#8b9baf;margin:2px 0}
+.chain-sheet-help{font-size:11px;color:#8495a9;margin:-5px 0 11px}
+.chain-sheet-type-editor .index-checklist{max-height:210px;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:6px}
+.chain-sheet-type-editor .index-checklist label{font-size:11px;line-height:1.45}
+.chain-sheet-multi{min-width:0}
+.chain-sheet-multi .chain-edit-add-row{display:flex;gap:8px;align-items:stretch;min-width:0}
+.chain-sheet-multi .chain-edit-add-row input{min-width:0;width:100%;flex:1;padding:10px 12px;font-size:12px}
+.chain-sheet-multi .chain-edit-add{flex:none;white-space:nowrap;font-size:11px;padding:8px 12px}
+.chain-sheet-multi .chain-edit-selected{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;max-height:160px;overflow:auto;align-items:flex-start;min-height:24px}
+.chain-sheet-multi .chain-edit-choice{display:inline-flex;max-width:100%;min-width:0;align-items:flex-start;gap:6px;background:#ebf3fd;color:#234e80;border:1px solid #cfe0f3;border-radius:7px;padding:6px 6px 6px 10px;font-size:11px;line-height:1.45}
+.chain-sheet-multi .chain-edit-choice span{min-width:0;overflow-wrap:anywhere}
+.chain-sheet-multi .chain-edit-choice button{flex:none;border:0;border-radius:5px;background:transparent;color:#386b9d;cursor:pointer;font-size:17px;line-height:1;padding:1px 5px}
+.chain-sheet-multi .chain-edit-choice button:hover{background:#d4e4f8}
+.chain-sheet-footer{display:flex;flex:none;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid #dbe5f0;background:#fff;padding:13px 21px}
+.chain-sheet-footer>span{font-size:10.5px;color:#8494a9}
+.chain-sheet-footer .error{font-size:12px;margin:0}
+.chain-sheet-footer .error[hidden]{display:none}
+.chain-sheet-actions{display:flex;align-items:center;gap:9px;margin-left:auto;justify-content:flex-end;flex-wrap:wrap}
+.chain-sheet-actions .btn{font-size:12px;padding:9px 13px;border-radius:7px}
+@media(max-width:860px){.chain-sheet-columns{grid-template-columns:1fr;overflow:auto}.chain-sheet-column{overflow:visible;padding:13px 15px;gap:12px}.chain-sheet-column+.chain-sheet-column{border-left:0;border-top:1px solid #e1e8f1}.chain-sheet-dialog{height:calc(100dvh - 22px);max-height:calc(100dvh - 22px)}}
+@media(max-width:520px){.chain-sheet-overlay{padding:5px}.chain-sheet-dialog{height:calc(100dvh - 10px);max-height:calc(100dvh - 10px);border-radius:8px}.chain-sheet-header{min-height:54px;padding:12px 14px}.chain-sheet-header h2{font-size:19px}.chain-sheet-full{padding:12px 14px}.chain-sheet-full p{font-size:12px}.chain-sheet-panel{padding:13px}.chain-sheet-fact-list,.chain-sheet-status-form{grid-template-columns:1fr}.chain-sheet-type-editor .index-checklist{grid-template-columns:1fr}.chain-sheet-multi .chain-edit-add-row{flex-wrap:wrap}.chain-sheet-multi .chain-edit-add-row input{flex-basis:100%}.chain-sheet-footer{flex-wrap:wrap;padding:10px 12px}.chain-sheet-footer>span{display:none}.chain-sheet-actions{width:100%}.chain-sheet-actions .btn{flex:1;padding:9px 8px}}
 </style><link rel="stylesheet" href="./graph.css"><link rel="stylesheet" href="./analytics.css?v=20261201-1"></head><body><div id="app"></div>
 <script src="./i18n.js"></script>
 <script src="./graph.js"></script>
@@ -361,7 +422,7 @@ async function init(){try{
  const byId=new Map(stored.filter(c=>c?.id).map(c=>[c.id,c]));
  const byLabel=new Map(seed.map(c=>[c.full_chain_label,c.id]));
  const knownIds=new Set(seed.map(c=>c.id));
- const official=seed.map(c=>{const override=byId.get(c.id);const source=override&&override.full_chain_label===c.full_chain_label?{...c,...override}:c;return {...source,dispositions_legales:normalizeLegalProvisions(source.dispositions_legales),status:normalizeStatus(source.status)}})
+ const official=seed.map(c=>{const override=byId.get(c.id);const source=override&&(override.source_chain_label||override.full_chain_label)===c.full_chain_label?{...c,...override}:c;return {...source,dispositions_legales:normalizeLegalProvisions(source.dispositions_legales),status:normalizeStatus(source.status)}})
  const extras=stored.filter(c=>c&&c.full_chain_label&&!knownIds.has(c.id)&&!byLabel.has(c.full_chain_label)).map((c,i)=>({...c,id:c.id||"LOCAL-"+String(i+1).padStart(4,"0"),status:normalizeStatus(c.status),dispositions_legales:normalizeLegalProvisions(c.dispositions_legales),local_only:true}));
  state.records=[...official,...extras];state.indexationTypes=[...new Set([...state.indexationTypes,...state.records.flatMap(typesOf)])].sort((a,b)=>a.localeCompare(b,"fr"));save()
 }catch(error){try{state.records=JSON.parse(localStorage.getItem(STORAGE))||[]}catch(_){}state.error="Les données initiales n’ont pas pu être chargées."}render()}
@@ -427,65 +488,95 @@ document.querySelectorAll("[data-copy-id]").forEach(b=>b.onclick=async()=>{const
 document.querySelectorAll("[data-sort]").forEach(b=>b.onclick=()=>{const key=b.dataset.sort;if(state.sortKey===key){state.sortDirection=state.sortDirection==="asc"?"desc":"asc"}else{state.sortKey=key;state.sortDirection="asc"}state.directoryPage=0;dashboard()})
 }
 
+/* Shared reference sheet structure for both viewing and editing. */
+function chainSheetStamp(value){
+ if(!value)return "Non renseignée";
+ const date=new Date(value);
+ return Number.isNaN(date.getTime())?String(value):new Intl.DateTimeFormat("fr-FR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"UTC"}).format(date)+" UTC";
+}
+function chainSheetEnd(rec){
+ return !rec.validity_end_date||rec.validity_end_date==="1900-01-01"?"3000-12-31":rec.validity_end_date;
+}
+function chainSheetTermList(rec,editable=false){
+ const terms=String(rec.full_chain_label||"").split(" - ").map(term=>term.trim()).filter(Boolean);
+ if(!terms.length)return '<p class="chain-sheet-empty">Aucun terme renseigné</p>';
+ return '<ol class="chain-sheet-term-list">'+terms.map((term,index)=>
+  '<li><span class="chain-sheet-term-number">'+(index+1)+'</span>'+
+  (editable?'<textarea rows="2" class="chain-sheet-term-input" data-sheet-term="'+index+'" aria-label="Terme '+(index+1)+'">'+esc(term)+'</textarea>':
+  '<span class="chain-sheet-term-text">'+esc(term)+'</span>')+'</li>'
+ ).join("")+'</ol>';
+}
+function chainSheetPanel(title,contents,extra=""){
+ return '<section class="chain-sheet-panel '+extra+'"><h3>'+esc(title)+'</h3>'+contents+'</section>';
+}
+function chainSheetFact(label,content){
+ return '<div class="chain-sheet-fact"><dt>'+esc(label)+'</dt><dd>'+content+'</dd></div>';
+}
+function chainSheetValidity(rec,editing=false){
+ const end=chainSheetEnd(rec);
+ if(editing)return chainSheetPanel("État et validité",
+  '<div class="chain-sheet-status-form">'+
+  '<div class="field"><label for="edit-start">Date de début</label>'+dateInput("edit-start",rec.validity_start_date||"1900-01-01")+'</div>'+
+  '<div class="field"><label for="edit-end">Date de fin</label>'+dateInput("edit-end",end)+'</div>'+
+  '<div class="field"><label for="edit-status">Statut</label><select id="edit-status">'+Object.entries(STATUSES).map(([key,title])=>'<option value="'+key+'" '+(normalizeStatus(rec.status)===key?'selected':'')+'>'+key+' - '+esc(title)+'</option>').join("")+'</select></div>'+
+  '<div class="field"><label>Date dernière modification</label><div class="chain-sheet-readonly" aria-readonly="true">'+esc(chainSheetStamp(rec.last_modified_at)||"Non renseignée")+'</div></div>'+
+  '<div class="field"><label>Date de création</label><div class="chain-sheet-readonly" aria-readonly="true">'+esc(chainSheetStamp(rec.created_at))+'</div></div>'+
+  '</div>',"chain-sheet-status-panel");
+ const status=normalizeStatus(rec.status);
+ return chainSheetPanel("État et validité",
+  '<dl class="chain-sheet-fact-list">'+
+  chainSheetFact("Date de début",esc(rec.validity_start_date?fmtDate(rec.validity_start_date):"Non renseignée"))+
+  chainSheetFact("Date de fin",esc(fmtDate(end)))+
+  chainSheetFact("Statut",'<span class="chain-sheet-status-label'+(status==="HI"?' is-history':'')+'">'+esc(status+" - "+(STATUSES[status]||"Non renseigné"))+'</span>')+
+  chainSheetFact("Date dernière modification",esc(chainSheetStamp(rec.last_modified_at)))+
+  chainSheetFact("Date de création",esc(chainSheetStamp(rec.created_at)))+
+  '</dl>',"chain-sheet-status-panel");
+}
+function chainSheetValues(values){
+ return values.length?'<div class="chain-sheet-value-list">'+values.map(x=>'<div class="chain-sheet-value"><span class="chain-sheet-dot" aria-hidden="true"></span><span>'+esc(x)+'</span></div>').join("")+'</div>':
+ '<p class="chain-sheet-empty">Non renseigné</p>';
+}
+function chainSheetFrame(rec,contents,footer,editing=false){
+ const titleId=editing?"edit-title":"chain-overview-title";
+ const closeId=editing?"edit-close":"chain-detail-close";
+ return '<section class="chain-sheet-dialog" role="dialog" aria-modal="true" aria-labelledby="'+titleId+'">'+
+ '<header class="chain-sheet-header"><h2 id="'+titleId+'">'+esc(rec.id)+'</h2><button type="button" class="chain-sheet-close" id="'+closeId+'" aria-label="Fermer">✕</button></header>'+
+ '<section class="chain-sheet-full"><div class="chain-sheet-full-caption">Chaîne de référence complète</div><p id="chain-sheet-full-text">'+esc(rec.full_chain_label||"Non renseignée")+'</p></section>'+
+ (editing?'<form id="edit-form" class="chain-sheet-form">'+contents+footer+'</form>':contents+footer)+
+ '</section>';
+}
+function chainSheetColumns(left,right){
+ return '<div class="chain-sheet-columns"><div class="chain-sheet-column">'+left+'</div><div class="chain-sheet-column">'+right+'</div></div>';
+}
+function chainSheetTrap(overlay,close){
+ overlay.addEventListener("keydown",event=>{
+  if(event.key==="Escape"){event.preventDefault();close();return}
+  if(event.key!=="Tab")return;
+  const elements=[...overlay.querySelectorAll("button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),a[href]")].filter(node=>node.getClientRects().length>0&&node.tabIndex!==-1);
+  if(!elements.length)return;
+  if(event.shiftKey&&document.activeElement===elements[0]){event.preventDefault();elements[elements.length-1].focus()}
+  else if(!event.shiftKey&&document.activeElement===elements[elements.length-1]){event.preventDefault();elements[0].focus()}
+ });
+}
 function openChainDetails(id){
  const rec=state.records.find(item=>item.id===id);
  if(!rec)return;
- const meta=state.chainMetadata[rec.id]||{};
  const types=typesOf(rec);
- const terms=String(rec.full_chain_label||"").split(" - ").map(s=>s.trim()).filter(Boolean);
- const baseCount=String(rec.base_chain||"").split(" - ").map(s=>s.trim()).filter(Boolean).length;
- const status=normalizeStatus(rec.status);
- const fallback="Non renseigné";
- const val=v=>v===undefined||v===null||v===""?fallback:String(v);
- const day=v=>v?fmtDate(String(v).slice(0,10)):"Non renseignée";
- const stamp=v=>{
-  if(!v)return "Non renseignée";
-  const date=new Date(v);
-  return Number.isNaN(date.getTime())?String(v):new Intl.DateTimeFormat("fr-FR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"UTC"}).format(date)+" UTC";
- };
- const row=(label,v)=>'<div class="chain-overview-row"><dt>'+esc(label)+'</dt><dd>'+esc(val(v))+'</dd></div>';
- const tag=(text,gray=false)=>'<span class="tag chain-overview-tag'+(gray?' gray':'')+'">'+esc(text)+'</span>';
- const statusTag=tag(status+" - "+(STATUSES[status]||fallback),status==="HI");
- const sourceLabel=rec.local_only?"Création locale":"Données fictives";
- const validEnd=!rec.validity_end_date||rec.validity_end_date==="1900-01-01"?"3000-12-31":rec.validity_end_date;
- const listTerms=terms.length?terms.map((term,i)=>'<li><span class="chain-overview-order">'+(i+1)+'</span><span class="chain-overview-term-name">'+esc(term)+'</span><span class="chain-overview-kind'+(i<baseCount?' is-base':'')+'">'+(i<baseCount?'Base':'Ajouté')+'</span></li>').join(""):'<li>Aucun maillon renseigné</li>';
- const typeTags=types.length?types.map(t=>tag(t)).join(""):'<span class="chain-overview-muted">Aucun type renseigné</span>';
- const documents=Array.isArray(meta.documents)?meta.documents:[];
- const linkedDocs=documents.length?documents.map(d=>'<div class="chain-overview-doc"><strong>'+esc(val(d.title||d.id))+'</strong><span>'+esc([d.id,d.kind,d.status].filter(Boolean).join(" · "))+'</span></div>').join(""):'<p class="chain-overview-muted">Aucun document associé.</p>';
- const cotes=referenceValues(rec,"cotes_plan_classement");
- const dispositions=referenceValues(rec,"dispositions_legales");
- const referenceTags=(values,empty)=>values.length?values.map(x=>tag(x)).join(""):'<span class="chain-overview-muted">'+esc(empty)+'</span>';
+ const left=chainSheetValidity(rec)+chainSheetPanel("Termes ordonnés",chainSheetTermList(rec),"chain-sheet-terms-panel");
+ const right=chainSheetPanel("Type d’indexation",chainSheetValues(types))+
+  chainSheetPanel("Cotes du plan de classement",chainSheetValues(referenceValues(rec,"cotes_plan_classement")))+
+  chainSheetPanel("Disposition(s) légale(s)",chainSheetValues(referenceValues(rec,"dispositions_legales")));
+ const footer='<footer class="chain-sheet-footer"><span>Consultation · lecture seule</span><div class="chain-sheet-actions"><button type="button" class="btn sm" id="chain-detail-graph">Graphe</button><button type="button" class="btn sm" id="chain-detail-edit">Modifier</button><button type="button" class="btn sm primary" id="chain-detail-done">Fermer</button></div></footer>';
  document.getElementById("chain-detail-overlay")?.remove();
  const previousFocus=document.activeElement,oldOverflow=document.body.style.overflow;
  const overlay=document.createElement("div");
- overlay.id="chain-detail-overlay";
- overlay.className="chain-overview-overlay";
- overlay.innerHTML='<section class="chain-overview-dialog" role="dialog" aria-modal="true" aria-labelledby="chain-overview-title">'+
- '<header class="chain-overview-head"><div class="chain-overview-heading"><span class="chain-overview-eyebrow">FICHE DE RÉFÉRENCE · POC 1</span><h2 id="chain-overview-title">'+esc(rec.id)+'</h2></div><div class="chain-overview-head-tags">'+statusTag+'<span class="chain-overview-head-stat">'+terms.length+' maillons</span><span class="chain-overview-head-stat">'+types.length+' types</span></div><button class="chain-overview-close" type="button" id="chain-detail-close" aria-label="Fermer">✕</button></header>'+
- '<section class="chain-overview-full"><div class="chain-overview-full-title">Chaîne de référence complète</div><p>'+esc(val(rec.full_chain_label))+'</p></section>'+
- '<section class="chain-overview-references" aria-label="Références complémentaires">'+
- '<div class="chain-overview-reference"><h3>Cotes du plan de classement <span>('+cotes.length+')</span></h3><div class="chain-overview-reference-tags">'+referenceTags(cotes,"Aucune cote sélectionnée")+'</div></div>'+
- '<div class="chain-overview-reference"><h3>Disposition(s) légale(s) <span>('+dispositions.length+')</span></h3><div class="chain-overview-reference-tags">'+referenceTags(dispositions,"Aucune disposition sélectionnée")+'</div></div>'+
- '</section>'+
- '<div class="chain-overview-columns">'+
- '<section class="chain-overview-pane chain-overview-maillons"><h3>Maillons <span>'+terms.length+' termes ordonnés</span></h3><ol class="chain-overview-terms">'+listTerms+'</ol><div class="chain-overview-pane-foot"><strong>Terme racine</strong><span>'+esc(val(rec.root||terms[0]))+'</span></div></section>'+
- '<section class="chain-overview-pane"><h3>Indexation et validité</h3><div class="chain-overview-small-title">Types d’indexation</div><div class="chain-overview-types">'+typeTags+'</div><div class="chain-overview-rule"></div><dl class="chain-overview-facts">'+row("Début de validité",day(rec.validity_start_date))+row("Fin de validité",day(validEnd))+row("Créée le",stamp(rec.created_at))+row("Modifiée le",rec.last_modified_at?stamp(rec.last_modified_at):"Aucune modification")+'</dl><div class="chain-overview-rule"></div><dl class="chain-overview-facts">'+row("Origine",sourceLabel)+row("Base (maillons)",baseCount||fallback)+'</dl></section>'+
- '<section class="chain-overview-pane"><h3>Contexte et documents <span>simulation</span></h3><dl class="chain-overview-facts">'+row("Matière",meta.matiere)+row("Archétype",meta.archetype)+row("Cote / classement",meta.cote)+row("État (métadonnées)",meta.etat)+row("Commentaire",meta.commentaire)+'</dl><div class="chain-overview-rule"></div><div class="chain-overview-small-title">Documents associés <span>'+documents.length+'</span></div><div class="chain-overview-documents">'+linkedDocs+'</div></section>'+
- '</div>'+
- '<footer class="chain-overview-footer"><span>Lecture seule · '+esc(sourceLabel)+'</span><div class="chain-overview-actions"><button type="button" class="btn sm" id="chain-detail-graph">Graphe</button><button type="button" class="btn sm" id="chain-detail-edit">Modifier</button><button type="button" class="btn sm primary" id="chain-detail-done">Fermer</button></div></footer>'+
- '</section>';
+ overlay.id="chain-detail-overlay";overlay.className="chain-sheet-overlay";
+ overlay.innerHTML=chainSheetFrame(rec,chainSheetColumns(left,right),footer,false);
  document.body.appendChild(overlay);
  document.body.style.overflow="hidden";
  const close=()=>{overlay.remove();document.body.style.overflow=oldOverflow;previousFocus?.focus?.({preventScroll:true})};
- overlay.onclick=e=>{if(e.target===overlay)close()};
- overlay.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){e.preventDefault();close();return}
-  if(e.key!=="Tab")return;
-  const focusable=[...overlay.querySelectorAll('button:not(:disabled):not([hidden]),a[href],select:not(:disabled),input:not(:disabled)')].filter(el=>el.getClientRects().length>0);
-  if(!focusable.length)return;
-  if(e.shiftKey&&document.activeElement===focusable[0]){e.preventDefault();focusable[focusable.length-1].focus()}
-  else if(!e.shiftKey&&document.activeElement===focusable[focusable.length-1]){e.preventDefault();focusable[0].focus()}
- });
+ overlay.onclick=event=>{if(event.target===overlay)close()};
+ chainSheetTrap(overlay,close);
  overlay.querySelector("#chain-detail-close").onclick=close;
  overlay.querySelector("#chain-detail-done").onclick=close;
  overlay.querySelector("#chain-detail-graph").onclick=()=>{close();window.PocGraph?.open(state.records,id)};
@@ -499,41 +590,37 @@ function openEditor(id,returnToDetails=false){
  const oldFocus=document.activeElement,oldOverflow=document.body.style.overflow;
  const refKeys=["cotes_plan_classement","dispositions_legales"];
  const draft={cotes_plan_classement:referenceValues(rec,"cotes_plan_classement"),dispositions_legales:referenceValues(rec,"dispositions_legales")};
- const optionsFor=key=>[...new Set([...(CHAIN_REFERENCE_CATALOGUES[key]||[]),...state.records.flatMap(r=>referenceValues(r,key))])].filter(Boolean).sort((a,b)=>a.localeCompare(b,"fr"));
- const multiEditor=(key,title,description)=>{
+ const optionsFor=key=>[...new Set([...(CHAIN_REFERENCE_CATALOGUES[key]||[]),...state.records.flatMap(item=>referenceValues(item,key))])].filter(Boolean).sort((a,b)=>a.localeCompare(b,"fr"));
+ const multiEditor=(key,title)=>{
   const options=optionsFor(key);
-  return '<section class="chain-edit-reference-block"><div class="chain-edit-reference-title"><label for="edit-'+key+'">'+title+'</label><span class="chain-edit-count" id="count-'+key+'">0 sélection</span></div>'+
-  '<p class="chain-edit-reference-help">'+description+'</p>'+
-  '<div class="chain-edit-add-row"><input type="text" id="edit-'+key+'" list="suggest-'+key+'" autocomplete="off" placeholder="Rechercher ou saisir une valeur…" aria-label="Ajouter '+title+'"><datalist id="suggest-'+key+'">'+options.map(x=>'<option value="'+esc(x)+'"></option>').join("")+'</datalist>'+
-  '<button type="button" class="btn sm chain-edit-add" data-add-reference="'+key+'">+ Ajouter</button></div>'+
-  '<div class="chain-edit-selected" id="selected-'+key+'" aria-live="polite"></div>'+
-  (options.length?'<p class="chain-edit-reference-help">'+options.length+' valeur(s) disponibles en suggestion.</p>':'<p class="chain-edit-reference-help">Catalogue non fourni. La saisie manuelle reste possible dans ce POC.</p>')+
-  '</section>';
+  return '<div class="chain-sheet-multi"><label for="edit-'+key+'">Ajouter une valeur</label><div class="chain-edit-add-row">'+
+   '<input type="text" id="edit-'+key+'" list="suggest-'+key+'" autocomplete="off" placeholder="Rechercher ou saisir une valeur…" aria-label="'+esc(title)+'">'+
+   '<datalist id="suggest-'+key+'">'+options.map(x=>'<option value="'+esc(x)+'"></option>').join("")+'</datalist>'+
+   '<button type="button" class="btn sm chain-edit-add" data-add-reference="'+key+'">+ Ajouter</button></div>'+
+   '<div class="chain-edit-selected" id="selected-'+key+'" aria-live="polite"></div></div>';
  };
+ const left=chainSheetValidity(rec,true)+chainSheetPanel("Termes ordonnés",chainSheetTermList(rec,true),"chain-sheet-terms-panel");
+ const right=chainSheetPanel("Type d’indexation",'<p class="chain-sheet-help">Sélection multiple</p><div class="chain-sheet-type-editor">'+typeChecklist(typesOf(rec),"edit-types")+'</div>')+
+  chainSheetPanel("Cotes du plan de classement",multiEditor("cotes_plan_classement","Cotes du plan de classement"))+
+  chainSheetPanel("Disposition(s) légale(s)",multiEditor("dispositions_legales","Disposition(s) légale(s)"));
+ const footer='<footer class="chain-sheet-footer"><p class="error" id="edit-error" role="alert" tabindex="-1" hidden></p>'+
+  '<div class="chain-sheet-actions"><button type="button" class="btn" id="edit-cancel">Annuler</button><button type="submit" class="btn primary" id="edit-save">Enregistrer les modifications</button></div></footer>';
  const overlay=document.createElement("div");
- overlay.id="chain-edit-overlay";overlay.className="chain-edit-overlay";
- overlay.innerHTML='<section class="chain-edit-dialog chain-edit-wide" role="dialog" aria-modal="true" aria-labelledby="edit-title">'+
- '<header class="chain-edit-head"><div><span class="chain-edit-eyebrow">GESTION DE CHAÎNE · POC 1</span><h2 id="edit-title">Modifier '+esc(rec.id)+'</h2><p>'+esc(rec.full_chain_label)+'</p></div><button type="button" class="chain-edit-close" id="edit-close" aria-label="Fermer">✕</button></header>'+
- '<form id="edit-form" class="chain-edit-form"><div class="chain-edit-body">'+
- '<section class="chain-edit-column"><div class="chain-edit-group"><h3>Indexation</h3><p class="chain-edit-hint">Sélectionnez zéro, un ou plusieurs types d’indexation.</p><div class="chain-edit-type-list">'+typeChecklist(typesOf(rec),"edit-types")+'</div></div>'+
- '<div class="chain-edit-group"><h3>État et validité</h3><div class="chain-edit-dates"><div class="field"><label for="edit-start">Date de début</label>'+dateInput("edit-start",rec.validity_start_date||"1900-01-01")+'</div><div class="field"><label for="edit-end">Date de fin</label>'+dateInput("edit-end",!rec.validity_end_date||rec.validity_end_date==="1900-01-01"?"3000-12-31":rec.validity_end_date)+'</div></div>'+
- '<div class="chain-edit-status-grid"><div class="field"><label for="edit-status">Statut</label><select id="edit-status">'+Object.entries(STATUSES).map(([key,label])=>'<option value="'+key+'" '+(normalizeStatus(rec.status)===key?"selected":"")+'>'+key+' - '+label+'</option>').join("")+'</select></div><div class="field"><label>Date dernière modification</label><div class="chain-edit-readonly">'+esc(rec.last_modified_at?fmtDate(rec.last_modified_at.slice(0,10)):"Aucune modification")+'</div></div></div></div></section>'+
- '<section class="chain-edit-column"><div class="chain-edit-group chain-edit-references"><h3>Références complémentaires</h3><p class="chain-edit-hint">Sélection multiple. Vous pouvez ajouter plusieurs valeurs, puis retirer celles qui ne conviennent plus. Aucune donnée de référence n’est encore fournie.</p>'+
- multiEditor("cotes_plan_classement","Cotes du plan de classement","Ajoutez les cotes liées à cette chaîne.")+
- multiEditor("dispositions_legales","Disposition(s) légale(s)","Ajoutez les dispositions légales liées à cette chaîne.")+
- '</div></section>'+
- '</div><footer class="chain-edit-footer"><p class="error" id="edit-error" role="alert" tabindex="-1" hidden></p><div class="chain-edit-buttons"><button type="button" class="btn" id="edit-cancel">Annuler</button><button type="submit" class="btn primary" id="edit-save">Enregistrer les modifications</button></div></footer></form></section>';
+ overlay.id="chain-edit-overlay";overlay.className="chain-sheet-overlay";
+ overlay.innerHTML=chainSheetFrame(rec,chainSheetColumns(left,right),footer,true);
  document.body.appendChild(overlay);
  document.body.style.overflow="hidden";
  const close=()=>{overlay.remove();document.body.style.overflow=oldOverflow;oldFocus?.focus?.({preventScroll:true})};
- const showError=message=>{const box=overlay.querySelector("#edit-error");box.textContent=message;box.hidden=false;box.focus();};
+ const showError=message=>{const box=overlay.querySelector("#edit-error");box.textContent=message;box.hidden=false;box.focus()};
+ const termInputs=[...overlay.querySelectorAll("[data-sheet-term]")];
+ const readTerms=()=>termInputs.map(input=>input.value.trim().replace(/\s+/g," "));
+ const refreshPreview=()=>{overlay.querySelector("#chain-sheet-full-text").textContent=readTerms().filter(Boolean).join(" - ")||"Non renseignée"};
+ termInputs.forEach(input=>input.addEventListener("input",refreshPreview));
  const renderSelected=key=>{
   const container=overlay.querySelector("#selected-"+key);
-  const count=overlay.querySelector("#count-"+key);
-  count.textContent=draft[key].length+" sélectionnée(s)";
-  container.innerHTML=draft[key].length?draft[key].map((value,index)=>'<span class="chain-edit-choice"><span>'+esc(value)+'</span><button type="button" data-ref-key="'+key+'" data-ref-index="'+index+'" aria-label="Retirer '+esc(value)+'" title="Retirer cette valeur">×</button></span>').join(""):'<span class="chain-edit-none">Aucune valeur sélectionnée</span>';
-  container.querySelectorAll("[data-ref-index]").forEach(btn=>btn.onclick=()=>{
-   draft[key].splice(Number(btn.dataset.refIndex),1);
+  container.innerHTML=draft[key].length?draft[key].map((value,index)=>'<span class="chain-edit-choice"><span>'+esc(value)+'</span><button type="button" data-ref-index="'+index+'" aria-label="Retirer '+esc(value)+'" title="Retirer cette valeur">×</button></span>').join(""):'<span class="chain-sheet-empty">Aucune valeur sélectionnée</span>';
+  container.querySelectorAll("[data-ref-index]").forEach(button=>button.onclick=()=>{
+   draft[key].splice(Number(button.dataset.refIndex),1);
    renderSelected(key);
    overlay.querySelector("#edit-"+key).focus();
   });
@@ -549,30 +636,40 @@ function openEditor(id,returnToDetails=false){
  for(const key of refKeys){
   renderSelected(key);
   overlay.querySelector('[data-add-reference="'+key+'"]').onclick=()=>{addValue(key);overlay.querySelector("#edit-"+key).focus()};
-  overlay.querySelector("#edit-"+key).onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();addValue(key)}};
+  overlay.querySelector("#edit-"+key).onkeydown=event=>{if(event.key==="Enter"){event.preventDefault();addValue(key)}};
  }
- overlay.onclick=e=>{if(e.target===overlay)close()};
- overlay.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){e.preventDefault();close();return}
-  if(e.key!=="Tab")return;
-  const active=[...overlay.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled)')].filter(el=>el.getClientRects().length>0);
-  if(!active.length)return;
-  if(e.shiftKey&&document.activeElement===active[0]){e.preventDefault();active[active.length-1].focus()}
-  else if(!e.shiftKey&&document.activeElement===active[active.length-1]){e.preventDefault();active[0].focus()}
- });
+ overlay.onclick=event=>{if(event.target===overlay)close()};
+ chainSheetTrap(overlay,close);
  overlay.querySelector("#edit-close").onclick=close;
  overlay.querySelector("#edit-cancel").onclick=close;
  bindDateInput("edit-start",()=>{});
  bindDateInput("edit-end",()=>{});
- overlay.querySelector("#edit-form").onsubmit=e=>{
-  e.preventDefault();
+ overlay.querySelector("#edit-form").onsubmit=event=>{
+  event.preventDefault();
   const start=readDateInput("edit-start"),end=readDateInput("edit-end");
   if(!start||!end||start>end){showError("Veuillez saisir des dates valides : la fin ne peut pas précéder le début.");return}
-  // Conserver aussi la dernière valeur saisie si l'utilisateur n'a pas cliqué sur Ajouter.
+  const editedTerms=readTerms();
+  if(!editedTerms.length||editedTerms.some(t=>!t)){showError("Chaque terme de la chaîne doit être renseigné.");return}
+  if(editedTerms.some(t=>t.includes(" - "))){showError("Le séparateur « - » ne peut pas apparaître à l’intérieur d’un terme.");return}
+  const newLabel=editedTerms.join(" - ");
+  if(state.records.some(x=>x.id!==rec.id&&x.full_chain_label.toLocaleLowerCase("fr")===newLabel.toLocaleLowerCase("fr"))){showError("Une chaîne de référence identique existe déjà.");return}
   for(const key of refKeys)addValue(key);
   const selected=[...overlay.querySelectorAll("#edit-types input:checked")].map(x=>x.value);
+  const baseCount=Math.max(1,String(rec.base_chain||"").split(" - ").filter(Boolean).length);
   const previous={...rec};
-  Object.assign(rec,{types_indexation:selected,cotes_plan_classement:[...draft.cotes_plan_classement],dispositions_legales:normalizeLegalProvisions(draft.dispositions_legales),validity_start_date:start,validity_end_date:end,status:overlay.querySelector("#edit-status").value,last_modified_at:new Date().toISOString(),local_modified:true});
+  Object.assign(rec,{
+   source_chain_label:rec.source_chain_label||rec.full_chain_label,
+   root:editedTerms[0],
+   base_chain:editedTerms.slice(0,baseCount).join(" - "),
+   selected_terms:editedTerms.slice(baseCount),
+   full_chain_label:newLabel,
+   types_indexation:selected,
+   cotes_plan_classement:[...draft.cotes_plan_classement],
+   dispositions_legales:normalizeLegalProvisions(draft.dispositions_legales),
+   validity_start_date:start,validity_end_date:end,
+   status:overlay.querySelector("#edit-status").value,
+   last_modified_at:new Date().toISOString(),local_modified:true
+  });
   if(!save()){
    for(const key of Object.keys(rec))if(!Object.prototype.hasOwnProperty.call(previous,key))delete rec[key];
    Object.assign(rec,previous);
