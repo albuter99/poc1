@@ -576,7 +576,7 @@ function chainSheetFrame(rec,contents,footer,editing=false){
  const closeId=editing?"edit-close":"chain-detail-close";
  return '<section class="chain-sheet-dialog" role="dialog" aria-modal="true" aria-labelledby="'+titleId+'">'+
  '<header class="chain-sheet-header"><h2 id="'+titleId+'">'+esc(rec.id)+'</h2><button type="button" class="chain-sheet-close" id="'+closeId+'" aria-label="Fermer">✕</button></header>'+
- '<section class="chain-sheet-full"><div class="chain-sheet-full-caption">Chaîne de référence complète</div><p id="chain-sheet-full-text">'+esc(rec.full_chain_label||"Non renseignée")+'</p></section>'+
+ '<section class="chain-sheet-full"><div class="chain-sheet-full-caption">Chaîne complète</div><p id="chain-sheet-full-text">'+esc(rec.full_chain_label||"Non renseignée")+'</p></section>'+
  (editing?'<form id="edit-form" class="chain-sheet-form">'+contents+footer+'</form>':contents+footer)+
  '</section>';
 }
@@ -597,7 +597,7 @@ function openChainDetails(id){
  const rec=state.records.find(item=>item.id===id);
  if(!rec)return;
  const types=typesOf(rec);
- const left=chainSheetValidity(rec)+chainSheetPanel("Termes ordonnés",chainSheetTermList(rec),"chain-sheet-terms-panel");
+ const left=chainSheetValidity(rec)+chainSheetPanel("Chaîne d’indexation",chainSheetTermList(rec),"chain-sheet-terms-panel");
  const right=chainSheetPanel("Type d’indexation",chainSheetValues(types))+
   chainSheetPanel("Cotes du plan de classement",chainSheetValues(referenceValues(rec,"cotes_plan_classement")))+
   chainSheetPanel("Disposition(s) légale(s)",chainSheetValues(referenceValues(rec,"dispositions_legales")));
@@ -638,7 +638,7 @@ function openEditor(id,returnToDetails=false){
    '<button type="button" class="btn sm chain-edit-add" data-add-reference="'+key+'">+ Ajouter</button></div>'+
    '<div class="chain-edit-selected" id="selected-'+key+'" aria-live="polite"></div></div>';
  };
- const left=chainSheetValidity(rec,true)+chainSheetPanel("Termes ordonnés",chainSheetTermList(rec,false),"chain-sheet-terms-panel");
+ const left=chainSheetValidity(rec,true)+chainSheetPanel("Chaîne d’indexation",chainSheetTermList(rec,false),"chain-sheet-terms-panel");
  const right=chainSheetPanel("Type d’indexation",multiEditor("types_indexation","Type d’indexation"))+
   chainSheetPanel("Cotes du plan de classement",multiEditor("cotes_plan_classement","Cotes du plan de classement"))+
   chainSheetPanel("Disposition(s) légale(s)",multiEditor("dispositions_legales","Disposition(s) légale(s)"));
