@@ -34,7 +34,7 @@ function show(host,data,records,mode){
  ];
  const markup=groups.filter(g=>g.items.length).map(g=>
   '<section class="analytics-metric-group analytics-group-'+g.kind+'" aria-label="Statistiques des '+e(g.title.toLowerCase())+'">'+
-  '<div class="analytics-group-heading"><h3>'+e(g.title)+'</h3><span>'+g.items.length+' indicateur'+(g.items.length>1?'s':'')+'</span></div>'+
+
   '<div class="analytics-grid analytics-grid-'+g.kind+'">'+g.items.map(x=>tile(x.metric,x.number)).join("")+'</div></section>'
  ).join("");
  host.innerHTML='<div class="analytics-section-head"><div><h2>Statistiques et analyses</h2><p>Vue compacte · cliquez sur une statistique pour l’agrandir</p></div></div><div class="analytics-metric-groups">'+markup+'</div>';
