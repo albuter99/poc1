@@ -345,6 +345,28 @@
 .chain-sheet-actions .btn{font-size:12px;padding:9px 13px;border-radius:7px}
 @media(max-width:860px){.chain-sheet-columns{grid-template-columns:1fr;overflow:auto}.chain-sheet-column{overflow:visible;padding:13px 15px;gap:12px}.chain-sheet-column+.chain-sheet-column{border-left:0;border-top:1px solid #e1e8f1}.chain-sheet-dialog{height:calc(100dvh - 22px);max-height:calc(100dvh - 22px)}}
 @media(max-width:520px){.chain-sheet-overlay{padding:5px}.chain-sheet-dialog{height:calc(100dvh - 10px);max-height:calc(100dvh - 10px);border-radius:8px}.chain-sheet-header{min-height:54px;padding:12px 14px}.chain-sheet-header h2{font-size:19px}.chain-sheet-full{padding:12px 14px}.chain-sheet-full p{font-size:12px}.chain-sheet-panel{padding:13px}.chain-sheet-fact-list,.chain-sheet-status-form{grid-template-columns:1fr}.chain-sheet-type-editor .index-checklist{grid-template-columns:1fr}.chain-sheet-multi .chain-edit-add-row{flex-wrap:wrap}.chain-sheet-multi .chain-edit-add-row input{flex-basis:100%}.chain-sheet-footer{flex-wrap:wrap;padding:10px 12px}.chain-sheet-footer>span{display:none}.chain-sheet-actions{width:100%}.chain-sheet-actions .btn{flex:1;padding:9px 8px}}
+
+/* Validity and status: four rows, with the two dates sharing the first row. */
+.chain-sheet-status-form .chain-sheet-full-row,
+.chain-sheet-fact-list .chain-sheet-fact:nth-child(n+3){grid-column:1 / -1}
+.chain-sheet-multi .chain-edit-add-row select{
+ flex:1;min-width:0;width:100%;padding:10px 12px;border:1px solid #cdd8e6;
+ border-radius:7px;background:#fff;color:#29425f;font-size:12px;line-height:1.45;
+}
+.chain-sheet-multi .chain-edit-add-row select:focus-visible{outline:2px solid #a2c6ec;outline-offset:1px}
+@media(min-width:861px) and (min-height:730px){
+ #chain-edit-overlay .chain-sheet-columns{overflow:hidden}
+ #chain-edit-overlay .chain-sheet-column{overflow:hidden;padding:13px 17px;gap:11px}
+ #chain-edit-overlay .chain-sheet-panel{padding:12px 15px}
+ #chain-edit-overlay .chain-sheet-panel h3{margin-bottom:10px;padding-bottom:7px}
+ #chain-edit-overlay .chain-sheet-status-form{gap:9px 13px}
+ #chain-edit-overlay .chain-sheet-terms-panel{flex:1;min-height:0;display:flex;flex-direction:column}
+ #chain-edit-overlay .chain-sheet-term-list{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin}
+ #chain-edit-overlay .chain-sheet-column:last-child .chain-sheet-panel:last-child{flex:1;min-height:0;display:flex;flex-direction:column}
+ #chain-edit-overlay .chain-sheet-column:last-child .chain-sheet-panel:last-child .chain-sheet-multi{flex:1;min-height:0;display:flex;flex-direction:column}
+ #chain-edit-overlay .chain-sheet-column:last-child .chain-sheet-panel:last-child .chain-edit-selected{flex:1;min-height:0;max-height:none;overflow-y:auto;scrollbar-width:thin}
+}
+@media(max-width:520px){.chain-sheet-multi .chain-edit-add-row select{flex-basis:100%}}
 </style><link rel="stylesheet" href="./graph.css"><link rel="stylesheet" href="./analytics.css?v=20261201-1"></head><body><div id="app"></div>
 <script src="./i18n.js"></script>
 <script src="./graph.js"></script>
@@ -518,9 +540,9 @@ function chainSheetValidity(rec,editing=false){
   '<div class="chain-sheet-status-form">'+
   '<div class="field"><label for="edit-start">Date de début</label>'+dateInput("edit-start",rec.validity_start_date||"1900-01-01")+'</div>'+
   '<div class="field"><label for="edit-end">Date de fin</label>'+dateInput("edit-end",end)+'</div>'+
-  '<div class="field"><label for="edit-status">Statut</label><select id="edit-status">'+Object.entries(STATUSES).map(([key,title])=>'<option value="'+key+'" '+(normalizeStatus(rec.status)===key?'selected':'')+'>'+key+' - '+esc(title)+'</option>').join("")+'</select></div>'+
-  '<div class="field"><label>Date dernière modification</label><div class="chain-sheet-readonly" aria-readonly="true">'+esc(chainSheetStamp(rec.last_modified_at)||"Non renseignée")+'</div></div>'+
-  '<div class="field"><label>Date de création</label><div class="chain-sheet-readonly" aria-readonly="true">'+esc(chainSheetStamp(rec.created_at))+'</div></div>'+
+  '<div class="field chain-sheet-full-row"><label for="edit-status">Statut</label><select id="edit-status">'+Object.entries(STATUSES).map(([key,title])=>'<option value="'+key+'" '+(normalizeStatus(rec.status)===key?'selected':'')+'>'+key+' - '+esc(title)+'</option>').join("")+'</select></div>'+
+  '<div class="field chain-sheet-full-row"><label>Date dernière modification</label><div class="chain-sheet-readonly" aria-readonly="true">'+esc(chainSheetStamp(rec.last_modified_at)||"Non renseignée")+'</div></div>'+
+  '<div class="field chain-sheet-full-row"><label>Date de création</label><div class="chain-sheet-readonly" aria-readonly="true">'+esc(chainSheetStamp(rec.created_at))+'</div></div>'+
   '</div>',"chain-sheet-status-panel");
  const status=normalizeStatus(rec.status);
  return chainSheetPanel("État et validité",
@@ -588,19 +610,23 @@ function openEditor(id,returnToDetails=false){
  if(!rec)return;
  document.getElementById("chain-edit-overlay")?.remove();
  const oldFocus=document.activeElement,oldOverflow=document.body.style.overflow;
- const refKeys=["cotes_plan_classement","dispositions_legales"];
- const draft={cotes_plan_classement:referenceValues(rec,"cotes_plan_classement"),dispositions_legales:referenceValues(rec,"dispositions_legales")};
- const optionsFor=key=>[...new Set([...(CHAIN_REFERENCE_CATALOGUES[key]||[]),...state.records.flatMap(item=>referenceValues(item,key))])].filter(Boolean).sort((a,b)=>a.localeCompare(b,"fr"));
+ const refKeys=["types_indexation","cotes_plan_classement","dispositions_legales"];
+ const draft={types_indexation:typesOf(rec),cotes_plan_classement:referenceValues(rec,"cotes_plan_classement"),dispositions_legales:referenceValues(rec,"dispositions_legales")};
+ const optionsFor=key=>key==="types_indexation"
+  ?[...new Set([...state.indexationTypes,...state.records.flatMap(item=>typesOf(item))])].filter(Boolean).sort((a,b)=>a.localeCompare(b,"fr"))
+  :[...new Set([...(CHAIN_REFERENCE_CATALOGUES[key]||[]),...state.records.flatMap(item=>referenceValues(item,key))])].filter(Boolean).sort((a,b)=>a.localeCompare(b,"fr"));
  const multiEditor=(key,title)=>{
   const options=optionsFor(key);
-  return '<div class="chain-sheet-multi"><label for="edit-'+key+'">Ajouter une valeur</label><div class="chain-edit-add-row">'+
-   '<input type="text" id="edit-'+key+'" list="suggest-'+key+'" autocomplete="off" placeholder="Rechercher ou saisir une valeur…" aria-label="'+esc(title)+'">'+
-   '<datalist id="suggest-'+key+'">'+options.map(x=>'<option value="'+esc(x)+'"></option>').join("")+'</datalist>'+
+  const chooser=key==="types_indexation"
+   ?'<select id="edit-'+key+'" aria-label="Sélectionner un type d’indexation"><option value="">Sélectionner un type d’indexation…</option>'+options.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("")+'</select>'
+   :'<input type="text" id="edit-'+key+'" list="suggest-'+key+'" autocomplete="off" placeholder="Rechercher ou saisir une valeur…" aria-label="'+esc(title)+'">'+
+    '<datalist id="suggest-'+key+'">'+options.map(x=>'<option value="'+esc(x)+'"></option>').join("")+'</datalist>';
+  return '<div class="chain-sheet-multi"><label for="edit-'+key+'">'+(key==="types_indexation"?"Sélectionner un type":"Ajouter une valeur")+'</label><div class="chain-edit-add-row">'+chooser+
    '<button type="button" class="btn sm chain-edit-add" data-add-reference="'+key+'">+ Ajouter</button></div>'+
    '<div class="chain-edit-selected" id="selected-'+key+'" aria-live="polite"></div></div>';
  };
- const left=chainSheetValidity(rec,true)+chainSheetPanel("Termes ordonnés",chainSheetTermList(rec,true),"chain-sheet-terms-panel");
- const right=chainSheetPanel("Type d’indexation",'<p class="chain-sheet-help">Sélection multiple</p><div class="chain-sheet-type-editor">'+typeChecklist(typesOf(rec),"edit-types")+'</div>')+
+ const left=chainSheetValidity(rec,true)+chainSheetPanel("Termes ordonnés",chainSheetTermList(rec,false),"chain-sheet-terms-panel");
+ const right=chainSheetPanel("Type d’indexation",multiEditor("types_indexation","Type d’indexation"))+
   chainSheetPanel("Cotes du plan de classement",multiEditor("cotes_plan_classement","Cotes du plan de classement"))+
   chainSheetPanel("Disposition(s) légale(s)",multiEditor("dispositions_legales","Disposition(s) légale(s)"));
  const footer='<footer class="chain-sheet-footer"><p class="error" id="edit-error" role="alert" tabindex="-1" hidden></p>'+
@@ -612,10 +638,6 @@ function openEditor(id,returnToDetails=false){
  document.body.style.overflow="hidden";
  const close=()=>{overlay.remove();document.body.style.overflow=oldOverflow;oldFocus?.focus?.({preventScroll:true})};
  const showError=message=>{const box=overlay.querySelector("#edit-error");box.textContent=message;box.hidden=false;box.focus()};
- const termInputs=[...overlay.querySelectorAll("[data-sheet-term]")];
- const readTerms=()=>termInputs.map(input=>input.value.trim().replace(/\s+/g," "));
- const refreshPreview=()=>{overlay.querySelector("#chain-sheet-full-text").textContent=readTerms().filter(Boolean).join(" - ")||"Non renseignée"};
- termInputs.forEach(input=>input.addEventListener("input",refreshPreview));
  const renderSelected=key=>{
   const container=overlay.querySelector("#selected-"+key);
   container.innerHTML=draft[key].length?draft[key].map((value,index)=>'<span class="chain-edit-choice"><span>'+esc(value)+'</span><button type="button" data-ref-index="'+index+'" aria-label="Retirer '+esc(value)+'" title="Retirer cette valeur">×</button></span>').join(""):'<span class="chain-sheet-empty">Aucune valeur sélectionnée</span>';
@@ -648,21 +670,10 @@ function openEditor(id,returnToDetails=false){
   event.preventDefault();
   const start=readDateInput("edit-start"),end=readDateInput("edit-end");
   if(!start||!end||start>end){showError("Veuillez saisir des dates valides : la fin ne peut pas précéder le début.");return}
-  const editedTerms=readTerms();
-  if(!editedTerms.length||editedTerms.some(t=>!t)){showError("Chaque terme de la chaîne doit être renseigné.");return}
-  if(editedTerms.some(t=>t.includes(" - "))){showError("Le séparateur « - » ne peut pas apparaître à l’intérieur d’un terme.");return}
-  const newLabel=editedTerms.join(" - ");
-  if(state.records.some(x=>x.id!==rec.id&&x.full_chain_label.toLocaleLowerCase("fr")===newLabel.toLocaleLowerCase("fr"))){showError("Une chaîne de référence identique existe déjà.");return}
   for(const key of refKeys)addValue(key);
-  const selected=[...overlay.querySelectorAll("#edit-types input:checked")].map(x=>x.value);
-  const baseCount=Math.max(1,String(rec.base_chain||"").split(" - ").filter(Boolean).length);
+  const selected=[...draft.types_indexation];
   const previous={...rec};
   Object.assign(rec,{
-   source_chain_label:rec.source_chain_label||rec.full_chain_label,
-   root:editedTerms[0],
-   base_chain:editedTerms.slice(0,baseCount).join(" - "),
-   selected_terms:editedTerms.slice(baseCount),
-   full_chain_label:newLabel,
    types_indexation:selected,
    cotes_plan_classement:[...draft.cotes_plan_classement],
    dispositions_legales:normalizeLegalProvisions(draft.dispositions_legales),
