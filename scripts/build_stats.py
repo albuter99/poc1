@@ -92,7 +92,7 @@ def compute(chains):
               "Chaîne avec le nombre le plus grand de termes.",
               [{"label": f"{n} termes", "value": lengths[n]} for n in sorted(lengths, reverse=True)],
               note="Nombre de termes de la chaîne de référence comportant le plus de termes dans le répertoire."),
-        block("indexation_types", "Répartition des chaînes d’indexation par type", sum(index_types.values()),
+        block("indexation_types", "Répartition des chaînes par type", sum(index_types.values()),
               "Répartition du nombre de chaînes par type d’indexation.",
               ordered(index_types, 30),
               note="Répartition du nombre de chaînes de référence par type d’indexation.",
